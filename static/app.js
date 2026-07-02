@@ -58,6 +58,7 @@ const maxDataPoints = 15;
 socket.on('audio_update', (data) => {
     // 1. Update Details
     currentFile.innerText = data.filename;
+    document.getElementById('true-status').innerText = data.true_status;
     driftValue.innerText = data.drift.toFixed(4);
 
     // 2. Update Gauge

@@ -3,6 +3,10 @@
 6_dB_slider/
 -6_dB_slider/
 dataset_split/
+ESC-50-master/
+UrbanSound8K/
+vehicle_noises/
+
 
 # Ignore Python cache (good practice)
 __pycache__/
