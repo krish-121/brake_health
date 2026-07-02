@@ -1,0 +1,183 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-normal: #10b981;
+    --accent-abnormal: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.1) 0px, transparent 50%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard {
+    width: 95%;
+    max-width: 1400px;
+    padding: 2rem;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #f8fafc, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.pulse-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+.pulse-dot.normal { background-color: var(--accent-normal); box-shadow: 0 0 10px var(--accent-normal); }
+.pulse-dot.abnormal { background-color: var(--accent-abnormal); box-shadow: 0 0 10px var(--accent-abnormal); }
+
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 1.5rem;
+}
+
+.card {
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Gauge */
+.gauge-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2/1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+.gauge {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    bottom: 0;
+}
+.gauge-bg { stroke: rgba(255, 255, 255, 0.1); }
+.gauge-fill { 
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.5s ease;
+}
+.gauge-fill.normal { stroke: var(--accent-normal); }
+.gauge-fill.abnormal { stroke: var(--accent-abnormal); }
+
+.health-text {
+    position: relative;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: -10px;
+}
+
+/* Status Box */
+.status-box {
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    transition: all 0.5s ease;
+}
+.status-box.normal {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--accent-normal);
+}
+.status-box.abnormal {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--accent-abnormal);
+    animation: flash 1s infinite alternate;
+}
+
+@keyframes flash {
+    0% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.2); }
+    100% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.6); }
+}
+
+.status-box h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+.status-box.normal h3 { color: var(--accent-normal); }
+.status-box.abnormal h3 { color: var(--accent-abnormal); }
+.status-box p { color: var(--text-secondary); font-size: 0.9rem; }
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.4rem;
+}
+.detail-item span:last-child {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Chart */
+.chart-container {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}

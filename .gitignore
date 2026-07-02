@@ -1,0 +1,8 @@
+# Ignore dataset folders
+0_dB_slider/
+6_dB_slider/
+-6_dB_slider/
+dataset_split/
+
+# Ignore Python cache (good practice)
+__pycache__/

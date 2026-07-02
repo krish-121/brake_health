@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acoustic ML Brake Monitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Socket.IO -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <h1>Edge AI Brake Health Monitor</h1>
+            <div class="status-indicator">
+                <span class="pulse-dot normal" id="live-dot"></span>
+                <span>LIVE FEED</span>
+            </div>
+        </header>
+
+        <div class="grid-container">
+            <!-- Health Gauge Card -->
+            <div class="card glass">
+                <h2>Health Score</h2>
+                <div class="gauge-container">
+                    <svg viewBox="0 0 100 50" class="gauge">
+                        <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="12"/>
+                        <path class="gauge-fill normal" id="gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="12" stroke-dasharray="125.6" stroke-dashoffset="0"/>
+                    </svg>
+                    <div class="health-text" id="health-value">100%</div>
+                </div>
+            </div>
+
+            <!-- Status Alert Card -->
+            <div class="card glass status-card" id="alert-card">
+                <h2>System Status</h2>
+                <div class="status-box normal" id="status-box">
+                    <h3 id="status-text">NORMAL</h3>
+                    <p id="status-subtext">No significant wear signatures detected.</p>
+                </div>
+                <div class="details">
+                    <div class="detail-item">
+                        <span>Current File:</span>
+                        <span id="current-file">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Acoustic Drift:</span>
+                        <span id="drift-value">0.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drift Chart Card -->
+            <div class="card glass chart-card">
+                <h2>Acoustic Signature Drift Trend</h2>
+                <div class="chart-container">
+                    <canvas id="driftChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
